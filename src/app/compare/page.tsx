@@ -34,7 +34,6 @@ export default async function ComparePage({
     }).format(amount);
   };
 
-  // Winner Calculation Logic
   const maxPlacement = Math.max(...colleges.map(c => c.placementPercentage));
   const minFees = Math.min(...colleges.map(c => c.fees));
 
@@ -45,7 +44,6 @@ export default async function ComparePage({
       </Suspense>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-6">
           <div>
             <Link href="/" className="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors duration-200 mb-6">
@@ -94,7 +92,6 @@ export default async function ComparePage({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {/* Rating */}
                   <tr className="hover:bg-slate-50/50 transition-colors duration-200">
                     <td className="p-6 border-b border-slate-100 font-semibold text-slate-700 flex items-center gap-2">
                       <Star className="w-5 h-5 text-yellow-500" /> Rating
@@ -109,7 +106,6 @@ export default async function ComparePage({
                     ))}
                   </tr>
 
-                  {/* Placement Row */}
                   <tr className="hover:bg-slate-50/50 transition-colors duration-200">
                     <td className="p-6 font-semibold text-slate-700 flex items-center gap-2">
                       <Trophy className="w-5 h-5 text-emerald-500" /> Placement Rate
@@ -131,7 +127,6 @@ export default async function ComparePage({
                     })}
                   </tr>
 
-                  {/* Average Package Row */}
                   <tr className="hover:bg-slate-50/50 transition-colors duration-200">
                     <td className="p-6 font-semibold text-slate-700 flex items-center gap-2">
                       <Banknote className="w-5 h-5 text-blue-500" /> Avg Package
@@ -145,7 +140,6 @@ export default async function ComparePage({
                     ))}
                   </tr>
 
-                  {/* Fees Row */}
                   <tr className="hover:bg-slate-50/50 transition-colors duration-200">
                     <td className="p-6 font-semibold text-slate-700 flex items-center gap-2">
                       <Banknote className="w-5 h-5 text-indigo-500" /> Yearly Fees
@@ -167,7 +161,6 @@ export default async function ComparePage({
                     })}
                   </tr>
 
-                  {/* Top Course */}
                   <tr className="hover:bg-slate-50/50 transition-colors duration-200">
                     <td className="p-6 font-semibold text-slate-700 flex items-center gap-2">
                       <GraduationCap className="w-5 h-5 text-purple-500" /> Top Course
@@ -179,7 +172,6 @@ export default async function ComparePage({
                     ))}
                   </tr>
 
-                  {/* Actions Row */}
                   <tr>
                     <td className="p-6 bg-slate-50/80 rounded-bl-3xl"></td>
                     {colleges.map((college) => (

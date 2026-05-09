@@ -42,7 +42,6 @@ export default function CollegeCard({
 
   return (
     <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col group relative">
-      {/* Ranking Badge */}
       {rank && rank <= 3 && (
         <div className="absolute top-0 left-6 z-20">
           <div className="bg-gradient-to-b from-yellow-400 to-amber-600 text-white font-black text-lg px-3 py-1.5 rounded-b-xl shadow-lg flex flex-col items-center">
@@ -52,7 +51,6 @@ export default function CollegeCard({
         </div>
       )}
 
-      {/* Image with Gradient Overlay */}
       <Link href={`/college/${id}`} className="relative h-56 w-full overflow-hidden bg-slate-100 block cursor-pointer z-10">
         <Image
           src={image}
@@ -63,7 +61,6 @@ export default function CollegeCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-200" />
         
-        {/* Badges */}
         <div className="absolute top-4 right-4 flex flex-col items-end gap-2 z-10">
           <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
             <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />

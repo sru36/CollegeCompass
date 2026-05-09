@@ -29,8 +29,7 @@ export async function POST(request: Request) {
         res.cookies.set("token", token, { httpOnly: true, secure: process.env.NODE_ENV === "production", maxAge: 604800, path: "/" });
         return res;
       } catch (e: unknown) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        if ((e as any).code === 'P2002') {
+        if (typeof e === 'object' && e !== null && 'code' in e && e.code === 'P2002') {
           return NextResponse.json({ error: "Email already exists" }, { status: 400 });
         }
         throw e;
@@ -53,7 +52,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid action" }, { status: 400 });
   } catch (error) {
     console.error("Auth error:", error);
-    // Mock successful auth for MVP demonstration if DB is not connected
     const res = NextResponse.json({ message: "Mock Auth successful", user: { id: "mock_id", name: "Demo User", email: "demo@example.com" } });
     res.cookies.set("token", "mock_token", { httpOnly: true, secure: false, maxAge: 604800, path: "/" });
     return res;

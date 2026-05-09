@@ -13,7 +13,6 @@ export default async function Home({
   const search = typeof resolvedParams.search === "string" ? resolvedParams.search : undefined;
   const location = typeof resolvedParams.location === "string" ? resolvedParams.location : undefined;
   const course = typeof resolvedParams.course === "string" ? resolvedParams.course : undefined;
-  // Build Prisma where clause
   const whereClause: Prisma.CollegeWhereInput = {};
 
   if (search) {
@@ -32,7 +31,6 @@ export default async function Home({
     whereClause.topCourse = { contains: course, mode: "insensitive" };
   }
 
-  // Fetch from PostgreSQL using Prisma
   const colleges = await prisma.college.findMany({
     where: Object.keys(whereClause).length > 0 ? whereClause : undefined,
     orderBy: { rating: "desc" },
@@ -40,9 +38,7 @@ export default async function Home({
 
   return (
     <div className="min-h-screen pb-20 bg-slate-50 transition-colors duration-200">
-      {/* Premium Hero Section */}
       <section className="relative overflow-hidden bg-white pt-24 pb-20 px-4 sm:px-6 lg:px-8 border-b border-slate-100">
-        {/* Subtle Background Gradients */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-br from-blue-100/50 to-indigo-50/50 blur-3xl -z-10 rounded-full" />
         
         <div className="max-w-7xl mx-auto text-center relative z-10">
@@ -57,8 +53,6 @@ export default async function Home({
             Make the most important decision of your life with confidence. Explore thousands of verified institutions, compare placements, and read genuine student reviews.
           </p>
 
-          {/* Real Search Bar */}
-          {/* Real Search Bar */}
           <form action="/" className="max-w-3xl mx-auto bg-white rounded-full shadow-md border border-slate-200 p-2.5 flex items-center transition-shadow hover:shadow-lg focus-within:shadow-lg focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-50">
             <div className="pl-5 pr-3 text-slate-400">
               <Search className="w-6 h-6" />
@@ -75,8 +69,6 @@ export default async function Home({
             </button>
           </form>
 
-          {/* Statistics */}
-          {/* Statistics */}
           <div className="mt-16 grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto border-t border-slate-100 pt-10">
             <div className="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50/50 border border-slate-100">
               <School className="w-8 h-8 text-blue-500 mb-2" />
@@ -103,7 +95,6 @@ export default async function Home({
         </div>
       </section>
 
-      {/* Trending Section (Horizontal Scroll) */}
       {!search && colleges.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 mb-10">
           <div className="flex items-center gap-3 mb-6">
@@ -132,7 +123,6 @@ export default async function Home({
         </section>
       )}
 
-      {/* Main Content */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
         <div className="flex flex-col md:flex-row justify-between items-center mb-10">
           <div>
@@ -147,7 +137,6 @@ export default async function Home({
           </button>
         </div>
 
-        {/* Empty State */}
         {colleges.length === 0 ? (
           <div className="bg-white rounded-3xl border border-slate-200 p-16 text-center shadow-sm max-w-2xl mx-auto mt-10">
             <div className="bg-blue-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">

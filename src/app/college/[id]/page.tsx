@@ -36,7 +36,6 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20 transition-colors duration-200">
-      {/* Header Navigation */}
       <div className="bg-white border-b border-slate-200 sticky top-16 sm:top-20 z-40 shadow-sm transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <Link href="/" className="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors">
@@ -48,7 +47,6 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
-          {/* LEFT SECTION (4 cols) */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             <div className="bg-white rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow duration-200 border border-slate-200">
               <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden shadow-inner bg-slate-100 group">
@@ -76,7 +74,7 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
             </div>
           </div>
           
-          {/* RIGHT SECTION (8 cols) */}
+          
           <div className="lg:col-span-8 flex flex-col">
             <div className="mb-10">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-4">
@@ -87,7 +85,6 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
               </h1>
             </div>
             
-            {/* Premium Stats Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
               <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 relative overflow-hidden group">
                 <div className="absolute -right-4 -top-4 w-16 h-16 bg-blue-50 rounded-full group-hover:scale-[1.2] transition-transform duration-200" />
@@ -110,7 +107,6 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
             </div>
 
             <div className="space-y-8">
-              {/* About */}
               <section className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
                 <h2 className="text-2xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
                   <Building2 className="w-6 h-6 text-blue-600" />
@@ -121,7 +117,6 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
                 </p>
               </section>
 
-              {/* Courses */}
               <section className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
                 <h2 className="text-2xl font-extrabold text-slate-900 mb-6 flex items-center gap-2">
                   <GraduationCap className="w-6 h-6 text-blue-600" />
@@ -143,7 +138,6 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
                 </div>
               </section>
 
-              {/* Recruiters Grid */}
               <section className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
                 <h2 className="text-2xl font-extrabold text-slate-900 mb-6 flex items-center gap-2">
                   <Users className="w-6 h-6 text-blue-600" />
@@ -158,7 +152,6 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
                 </div>
               </section>
 
-              {/* Reviews */}
               {reviews.length > 0 && (
                 <section className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
                   <h2 className="text-2xl font-extrabold text-slate-900 mb-6 flex items-center gap-2">
